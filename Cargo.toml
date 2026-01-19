@@ -1,0 +1,153 @@
+# =============================================================================
+# Cargo.toml - Rust Project Manifest
+# =============================================================================
+# This file defines the project metadata, dependencies, and build configuration
+# for the ingest-vault CLI tool.
+#
+# For more information about Cargo.toml, see:
+# https://doc.rust-lang.org/cargo/reference/manifest.html
+# =============================================================================
+
+[package]
+# Package name - this becomes the binary name when compiled
+name = "ingest-vault"
+
+# Semantic versioning: MAJOR.MINOR.PATCH
+version = "0.1.0"
+
+# Rust edition to use (2021 is the latest stable edition)
+# Editions allow Rust to evolve while maintaining backward compatibility
+edition = "2021"
+
+# Package metadata
+authors = ["Your Name"]
+description = "CLI tool to ingest Obsidian vault markdown files directly into RAG system (chunking, embedding, Qdrant)"
+license = "MIT"
+
+# =============================================================================
+# Dependencies
+# =============================================================================
+# Each dependency is specified with its version requirement.
+# The "features" array enables optional functionality in the crate.
+# =============================================================================
+
+[dependencies]
+# -----------------------------------------------------------------------------
+# Async Runtime
+# -----------------------------------------------------------------------------
+# Tokio is Rust's most popular async runtime. It provides:
+# - Async I/O operations
+# - Task scheduling
+# - Timers and timeouts
+# The "full" feature enables all Tokio functionality including:
+# - rt-multi-thread: Multi-threaded runtime
+# - macros: The #[tokio::main] attribute macro
+# - fs: Async file system operations
+# - time: Async sleep and timeouts
+tokio = { version = "1.35", features = ["full"] }
+
+# -----------------------------------------------------------------------------
+# HTTP Client
+# -----------------------------------------------------------------------------
+# Reqwest is a high-level HTTP client built on hyper.
+# Features enabled:
+# - json: Automatic JSON serialization/deserialization
+# - rustls-tls: TLS support using rustls (pure Rust, no OpenSSL dependency)
+reqwest = { version = "0.11", features = ["json", "rustls-tls"] }
+
+# -----------------------------------------------------------------------------
+# Serialization
+# -----------------------------------------------------------------------------
+# Serde is Rust's serialization framework.
+# The "derive" feature enables #[derive(Serialize, Deserialize)] macros.
+serde = { version = "1.0", features = ["derive"] }
+
+# Serde JSON provides JSON parsing and generation.
+serde_json = "1.0"
+
+# -----------------------------------------------------------------------------
+# CLI Argument Parsing
+# -----------------------------------------------------------------------------
+# Clap is Rust's most popular CLI argument parser.
+# The "derive" feature enables declarative argument definition using structs.
+clap = { version = "4.4", features = ["derive"] }
+
+# -----------------------------------------------------------------------------
+# Error Handling
+# -----------------------------------------------------------------------------
+# Anyhow provides convenient error handling with context and backtraces.
+# It's ideal for applications (vs libraries which should use thiserror).
+anyhow = "1.0"
+
+# -----------------------------------------------------------------------------
+# Async Traits
+# -----------------------------------------------------------------------------
+# async-trait enables async methods in traits (not yet stable in Rust).
+async-trait = "0.1"
+
+# -----------------------------------------------------------------------------
+# Directory Traversal
+# -----------------------------------------------------------------------------
+# Walkdir provides efficient recursive directory traversal.
+# It handles symlinks, permissions, and other edge cases.
+walkdir = "2.4"
+
+# -----------------------------------------------------------------------------
+# Regular Expressions
+# -----------------------------------------------------------------------------
+# Regex provides Perl-style regular expressions for Rust.
+# Used for extracting tags from markdown content.
+regex = "1.10"
+
+# -----------------------------------------------------------------------------
+# Terminal Colors
+# -----------------------------------------------------------------------------
+# Colored provides simple terminal coloring for better UX.
+colored = "2.1"
+
+# -----------------------------------------------------------------------------
+# Directory Utilities
+# -----------------------------------------------------------------------------
+# Dirs provides platform-specific paths (home directory, etc.)
+dirs = "5.0"
+
+# -----------------------------------------------------------------------------
+# Environment Variables
+# -----------------------------------------------------------------------------
+# Dotenvy loads environment variables from .env files.
+# This is the maintained fork of the original dotenv crate.
+dotenvy = "0.15"
+
+# -----------------------------------------------------------------------------
+# Date/Time
+# -----------------------------------------------------------------------------
+# Chrono provides date and time functionality.
+# Used for timestamps in Qdrant payloads.
+chrono = { version = "0.4", features = ["serde"] }
+
+# -----------------------------------------------------------------------------
+# Cryptographic Hashing
+# -----------------------------------------------------------------------------
+# SHA2 provides secure hash algorithms (SHA-256, etc.).
+# Used for content hashing to detect file changes.
+sha2 = "0.10"
+
+# -----------------------------------------------------------------------------
+# Qdrant Client (Optional - for future use)
+# -----------------------------------------------------------------------------
+# Official Qdrant Rust client for vector database operations.
+# Note: Currently using raw HTTP requests to localhost:6333 (bypassing Traefik).
+# The qdrant-client uses gRPC which has API complexity. We can switch to it later.
+# qdrant-client = "1.16"
+
+# =============================================================================
+# Build Profile Configuration
+# =============================================================================
+
+[profile.release]
+# Enable Link-Time Optimization for smaller, faster binaries
+lto = true
+
+# Strip debug symbols from release builds
+strip = true
+
